@@ -34,7 +34,7 @@ export default class foxbit extends foxbitRest {
             },
             'options': {
                 'ws': {
-                    'cost': 6, // 10 messages per 2 seconds per connection
+                    'cost': 6,
                 },
                 'tradesLimit': 1000,
                 'ordersLimit': 1000,
@@ -45,7 +45,7 @@ export default class foxbit extends foxbitRest {
                     'awaitBalanceSnapshot': true,
                 },
                 'watchOrderBook': {
-                    'interval': 100, // ms, one of 100, 250, 500 or 1000
+                    'interval': 100,
                 },
                 'watchOHLCV': {
                     'timeframes': {
@@ -129,27 +129,6 @@ export default class foxbit extends foxbitRest {
     }
 
     handleTicker (client: Client, message: Dict) {
-        //
-        //     {
-        //         "type": "subscribe",
-        //         "event": "update",
-        //         "params": { "channel": "ticker", "market_symbol": "btcbrl" },
-        //         "data": {
-        //             "best": { "ask": "327667.0", "bid": "327619.0" },
-        //             "last_traded": { "price": "327616.0", "quantity": "0.00232269" },
-        //             "rolling_24h": {
-        //                 "high": "343662.0",
-        //                 "low": "326802.0",
-        //                 "open": "337438.0",
-        //                 "price_change": "-9822.0",
-        //                 "price_change_percent": -2.91075694,
-        //                 "trades_count": 8406,
-        //                 "volume": "24.53129065"
-        //             },
-        //             "ts": 1796048430755
-        //         }
-        //     }
-        //
         const requestParams = this.safeDict (message, 'params', {});
         const marketId = this.safeString (requestParams, 'market_symbol');
         const market = this.safeMarket (marketId);
@@ -214,16 +193,6 @@ export default class foxbit extends foxbitRest {
     }
 
     handleTrades (client: Client, message: Dict) {
-        //
-        //     {
-        //         "type": "subscribe",
-        //         "event": "update",
-        //         "params": { "channel": "trades", "market_symbol": "btcbrl" },
-        //         "data": [
-        //             { "id": 48897890, "quantity": "0.00303711", "price": "327667.0", "taker_side": "BUY", "ts": 1796048430762 }
-        //         ]
-        //     }
-        //
         const requestParams = this.safeDict (message, 'params', {});
         const marketId = this.safeString (requestParams, 'market_symbol');
         const market = this.safeMarket (marketId);
@@ -243,25 +212,6 @@ export default class foxbit extends foxbitRest {
     }
 
     override parseWsTrade (trade: Dict, market: Market = undefined): Trade {
-        //
-        // public
-        //
-        //     { "id": 48897890, "quantity": "0.00303711", "price": "327667.0", "taker_side": "BUY", "ts": 1796048430762 }
-        //
-        // private
-        //
-        //     {
-        //         "id": 48901234,
-        //         "order": { "id": 1234567, "client_order_id": null, "market_symbol": "btcbrl", "side": "BUY" },
-        //         "quantity": "0.0001",
-        //         "price": "300000.0",
-        //         "fee": "0.0000005",
-        //         "fee_currency_symbol": "btc",
-        //         "role": "TAKER",
-        //         "created_at": 1796052010400,
-        //         "ts": 1796052010700
-        //     }
-        //
         const order = this.safeDict (trade, 'order');
         if (order !== undefined) {
             const marketId = this.safeString (order, 'market_symbol');
@@ -346,35 +296,6 @@ export default class foxbit extends foxbitRest {
     }
 
     handleOrderBook (client: Client, message: Dict) {
-        //
-        // snapshot
-        //
-        //     {
-        //         "type": "subscribe",
-        //         "event": "snapshot",
-        //         "params": { "channel": "orderbook-100", "market_symbol": "btcbrl" },
-        //         "data": {
-        //             "sequence_id": 39686614,
-        //             "asks": [ [ "327644", "0.00725836" ] ],
-        //             "bids": [ [ "327619", "0.0042" ] ]
-        //         }
-        //     }
-        //
-        // update
-        //
-        //     {
-        //         "type": "subscribe",
-        //         "event": "update",
-        //         "params": { "channel": "orderbook-100", "market_symbol": "btcbrl" },
-        //         "data": {
-        //             "ts": 1796048429542,
-        //             "first_sequence_id": 39686615,
-        //             "last_sequence_id": 39686632,
-        //             "bids": [ [ "325363", "0" ], [ "327446", "0.07232" ] ],
-        //             "asks": [ [ "327693", "0.02507298" ] ]
-        //         }
-        //     }
-        //
         const requestParams = this.safeDict (message, 'params', {});
         const marketId = this.safeString (requestParams, 'market_symbol');
         const market = this.safeMarket (marketId);
@@ -509,16 +430,6 @@ export default class foxbit extends foxbitRest {
     }
 
     handleOHLCV (client: Client, message: Dict) {
-        //
-        //     {
-        //         "type": "subscribe",
-        //         "event": "update",
-        //         "params": { "channel": "candle-60", "market_symbol": "btcbrl" },
-        //         "data": [
-        //             [ 1796049060000, "329954", "329123", "329350", "329735", "0.22567362" ]
-        //         ]
-        //     }
-        //
         const requestParams = this.safeDict (message, 'params', {});
         const marketId = this.safeString (requestParams, 'market_symbol');
         const market = this.safeMarket (marketId);
@@ -548,11 +459,6 @@ export default class foxbit extends foxbitRest {
     }
 
     override parseWsOHLCV (ohlcv: any, market: Market = undefined): OHLCV {
-        //
-        //     [ 1796049060000, "329954", "329123", "329350", "329735", "0.22567362" ]
-        //
-        // timestamp, high, low, open, close, volume
-        //
         return [
             this.safeInteger (ohlcv, 0),
             this.safeNumber (ohlcv, 3),
@@ -597,21 +503,6 @@ export default class foxbit extends foxbitRest {
     }
 
     handleAuthenticate (client: Client, message: Dict) {
-        //
-        //     {
-        //         "type": "login",
-        //         "event": "success",
-        //         "params": { "timestamp": 1717788720000, "api_key": "...", "signature": "..." },
-        //         "data": { "authenticated": true }
-        //     }
-        //
-        //     {
-        //         "type": "login",
-        //         "event": "error",
-        //         "params": { "timestamp": 1717788720000, "api_key": "...", "signature": "..." },
-        //         "data": { "authenticated": false, "message": "Invalid secret key" }
-        //     }
-        //
         const messageHash = 'authenticated';
         const data = this.safeDict (message, 'data', {});
         const succeeded = (this.safeString (message, 'event') === 'success') && this.safeBool (data, 'authenticated', false);
@@ -710,14 +601,6 @@ export default class foxbit extends foxbitRest {
     }
 
     handleBalance (client: Client, message: Dict) {
-        //
-        //     {
-        //         "type": "subscribe",
-        //         "event": "update",
-        //         "params": { "channel": "accounts", "type": "BALANCE" },
-        //         "data": { "currency_symbol": "brl", "available": "700", "hold": "300", "ts": 1704067200000 }
-        //     }
-        //
         const data = this.safeDict (message, 'data', {});
         const code = this.safeCurrencyCode (this.safeString (data, 'currency_symbol'));
         if (code === undefined) {
@@ -769,35 +652,6 @@ export default class foxbit extends foxbitRest {
     }
 
     handleOrder (client: Client, message: Dict) {
-        //
-        //     {
-        //         "type": "subscribe",
-        //         "event": "update",
-        //         "params": { "channel": "accounts", "type": "ORDER" },
-        //         "data": {
-        //             "id": 1234567,
-        //             "client_order_id": null,
-        //             "market_symbol": "btcbrl",
-        //             "side": "BUY",
-        //             "type": "LIMIT",
-        //             "instant_amount": null,
-        //             "instant_amount_executed": null,
-        //             "quantity": "0.0002",
-        //             "quantity_executed": "0.0001",
-        //             "price": "300000.0",
-        //             "stop_price": null,
-        //             "stop_limit_price": null,
-        //             "avg_price": "300000.0",
-        //             "state": "PARTIALLY_FILLED",
-        //             "change_reason": "TRADE",
-        //             "error_message": null,
-        //             "cancellation_reason": null,
-        //             "created_at": 1796052000123,
-        //             "updated_at": 1796052010456,
-        //             "ts": 1796052010700
-        //         }
-        //     }
-        //
         const data = this.safeDict (message, 'data', {});
         const order = this.parseWsOrder (data);
         const id = this.safeString (order, 'id');
@@ -896,24 +750,6 @@ export default class foxbit extends foxbitRest {
     }
 
     handleMyTrade (client: Client, message: Dict) {
-        //
-        //     {
-        //         "type": "subscribe",
-        //         "event": "update",
-        //         "params": { "channel": "accounts", "type": "TRADE" },
-        //         "data": {
-        //             "id": 48901234,
-        //             "order": { "id": 1234567, "client_order_id": null, "market_symbol": "btcbrl", "side": "BUY" },
-        //             "quantity": "0.0001",
-        //             "price": "300000.0",
-        //             "fee": "0.0000005",
-        //             "fee_currency_symbol": "btc",
-        //             "role": "TAKER",
-        //             "created_at": 1796052010400,
-        //             "ts": 1796052010700
-        //         }
-        //     }
-        //
         const data = this.safeDict (message, 'data', {});
         if (this.myTrades === undefined) {
             const limit = this.safeInteger (this.options, 'myTradesLimit', 1000);
@@ -937,18 +773,11 @@ export default class foxbit extends foxbitRest {
     }
 
     handlePong (client: Client, message: Dict) {
-        //
-        //     { "type": "message", "event": "success", "params": { "channel": "ping" }, "data": { "message": "pong" } }
-        //
         client.lastPong = this.milliseconds ();
         return message;
     }
 
     handleSubscriptionStatus (client: Client, message: Dict) {
-        //
-        //     { "type": "subscribe", "event": "success", "params": { "channel": "ticker", "market_symbol": "btcbrl" } }
-        //     { "type": "subscribe", "event": "success", "params": { "type": "BALANCE", "channel": "accounts" } }
-        //
         const requestParams = this.safeDict (message, 'params', {});
         const isBalance = (this.safeString (requestParams, 'channel') === 'accounts') && (this.safeString (requestParams, 'type') === 'BALANCE');
         if (isBalance && (this.safeValue (client.subscriptions, 'fetchBalanceSnapshot') === false)) {
@@ -959,14 +788,6 @@ export default class foxbit extends foxbitRest {
     }
 
     handleErrorMessage (client: Client, message: Dict) {
-        //
-        //     {
-        //         "type": "subscribe",
-        //         "event": "error",
-        //         "message": "Invalid market 'zzzbrl' for channel 'ticker'",
-        //         "params": { "channel": "ticker", "market_symbol": "zzzbrl" }
-        //     }
-        //
         const data = this.safeDict (message, 'data', {});
         const errorMessage = this.safeString2 (message, 'message', 'details', this.safeString (data, 'message'));
         const feedback = this.id + ' ' + this.json (message);
