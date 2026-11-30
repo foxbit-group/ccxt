@@ -1821,10 +1821,12 @@ export default class foxbit extends Exchange {
         const statuses: Dict = {
             'ACTIVE': 'open',
             'PARTIALLY_FILLED': 'open',
+            'PENDING_SETTLEMENT': 'open',
             'FILLED': 'closed',
             'PENDING_CANCEL': 'canceled',
             'PARTIALLY_CANCELED': 'canceled',
             'CANCELED': 'canceled',
+            'REJECTED': 'rejected',
         };
         return this.safeString (statuses, status, status);
     }
