@@ -5,7 +5,7 @@
     "methods": {
         "watchTicker": [
             {
-                "description": "ticker update of the ticker channel (live capture)",
+                "description": "ticker update of the ticker channel (shape of a live capture)",
                 "input": [
                     "BTC/BRL"
                 ],
@@ -106,7 +106,7 @@
         ],
         "watchTrades": [
             {
-                "description": "two trades in one frame, taker side lowercased (live capture)",
+                "description": "two trades in one frame, taker side lowercased (shape of a live capture)",
                 "input": [
                     "BTC/BRL"
                 ],
@@ -1213,7 +1213,7 @@
         ],
         "watchOHLCV": [
             {
-                "description": "closed candle reordered from timestamp, high, low, open, close, volume (live capture)",
+                "description": "closed candle reordered from timestamp, high, low, open, close, volume (shape of a live capture)",
                 "input": [
                     "BTC/BRL",
                     "1m"
@@ -1272,7 +1272,7 @@
         ],
         "watchBalance": [
             {
-                "description": "the first call returns the rest balance, the next ones apply the account updates (live capture of a limit order hold)",
+                "description": "the first call returns the rest balance, the next ones apply the account updates (shape of a live capture)",
                 "input": [],
                 "url": "wss://api.foxbit.com.br/ws/v3/private",
                 "apiKey": "test-api-key",
@@ -1281,8 +1281,8 @@
                     "data": [
                         {
                             "currency_symbol": "brl",
-                            "balance": "87.44876227",
-                            "balance_available": "87.44876227",
+                            "balance": "1000",
+                            "balance_available": "1000",
                             "balance_locked": "0.0"
                         },
                         {
@@ -1325,7 +1325,7 @@
                             "sub_account_sn": null,
                             "sub_account_type": null,
                             "currency_symbol": "brl",
-                            "available": "81.44876227",
+                            "available": "994",
                             "hold": "6",
                             "ts": 1796052481550
                         }
@@ -1362,8 +1362,8 @@
                             "data": [
                                 {
                                     "currency_symbol": "brl",
-                                    "balance": "87.44876227",
-                                    "balance_available": "87.44876227",
+                                    "balance": "1000",
+                                    "balance_available": "1000",
                                     "balance_locked": "0.0"
                                 },
                                 {
@@ -1375,9 +1375,9 @@
                             ]
                         },
                         "BRL": {
-                            "free": 87.44876227,
+                            "free": 1000,
                             "used": 0,
-                            "total": 87.44876227
+                            "total": 1000
                         },
                         "BTC": {
                             "free": 1e-08,
@@ -1385,7 +1385,7 @@
                             "total": 1e-08
                         },
                         "free": {
-                            "BRL": 87.44876227,
+                            "BRL": 1000,
                             "BTC": 1e-08
                         },
                         "used": {
@@ -1393,7 +1393,7 @@
                             "BTC": 0
                         },
                         "total": {
-                            "BRL": 87.44876227,
+                            "BRL": 1000,
                             "BTC": 1e-08
                         }
                     },
@@ -1402,14 +1402,14 @@
                             "sub_account_sn": null,
                             "sub_account_type": null,
                             "currency_symbol": "brl",
-                            "available": "81.44876227",
+                            "available": "994",
                             "hold": "6",
                             "ts": 1796052481550
                         },
                         "BRL": {
-                            "free": 81.44876227,
+                            "free": 994,
                             "used": 6,
-                            "total": 87.44876227
+                            "total": 1000
                         },
                         "BTC": {
                             "free": 1e-08,
@@ -1417,7 +1417,7 @@
                             "total": 1e-08
                         },
                         "free": {
-                            "BRL": 81.44876227,
+                            "BRL": 994,
                             "BTC": 1e-08
                         },
                         "used": {
@@ -1425,7 +1425,7 @@
                             "BTC": 0
                         },
                         "total": {
-                            "BRL": 87.44876227,
+                            "BRL": 1000,
                             "BTC": 1e-08
                         },
                         "timestamp": 1796052481550,
@@ -1436,7 +1436,7 @@
         ],
         "watchOrders": [
             {
-                "description": "limit order placed and canceled, the pending cancel already maps to canceled (live capture)",
+                "description": "limit order placed and canceled, the pending cancel already maps to canceled (shape of a live capture)",
                 "input": [
                     "BTC/BRL"
                 ],
@@ -1472,7 +1472,7 @@
                             "type": "ORDER"
                         },
                         "data": {
-                            "id": 15396668315,
+                            "id": 9100001,
                             "sub_account_sn": null,
                             "sub_account_type": null,
                             "client_order_id": null,
@@ -1501,7 +1501,7 @@
                             "type": "ORDER"
                         },
                         "data": {
-                            "id": 15396668315,
+                            "id": 9100001,
                             "sub_account_sn": null,
                             "sub_account_type": null,
                             "client_order_id": null,
@@ -1530,7 +1530,7 @@
                             "type": "ORDER"
                         },
                         "data": {
-                            "id": 15396668315,
+                            "id": 9100001,
                             "sub_account_sn": null,
                             "sub_account_type": null,
                             "client_order_id": null,
@@ -1580,10 +1580,10 @@
                 "parsedResponses": [
                     [
                         {
-                            "id": "15396668315",
+                            "id": "9100001",
                             "clientOrderId": null,
                             "info": {
-                                "id": 15396668315,
+                                "id": 9100001,
                                 "sub_account_sn": null,
                                 "sub_account_type": null,
                                 "client_order_id": null,
@@ -1631,10 +1631,10 @@
                     ],
                     [
                         {
-                            "id": "15396668315",
+                            "id": "9100001",
                             "clientOrderId": null,
                             "info": {
-                                "id": 15396668315,
+                                "id": 9100001,
                                 "sub_account_sn": null,
                                 "sub_account_type": null,
                                 "client_order_id": null,
@@ -1682,10 +1682,10 @@
                     ],
                     [
                         {
-                            "id": "15396668315",
+                            "id": "9100001",
                             "clientOrderId": null,
                             "info": {
-                                "id": 15396668315,
+                                "id": 9100001,
                                 "sub_account_sn": null,
                                 "sub_account_type": null,
                                 "client_order_id": null,
@@ -1734,7 +1734,7 @@
                 ]
             },
             {
-                "description": "market order matched then settled, with the creation time of the order (live capture)",
+                "description": "market order matched then settled, with the creation time of the order (shape of a live capture)",
                 "input": [],
                 "url": "wss://api.foxbit.com.br/ws/v3/private",
                 "apiKey": "test-api-key",
@@ -1768,7 +1768,7 @@
                             "type": "ORDER"
                         },
                         "data": {
-                            "id": 15396670573,
+                            "id": 9100002,
                             "sub_account_sn": null,
                             "sub_account_type": null,
                             "client_order_id": null,
@@ -1798,7 +1798,7 @@
                             "type": "ORDER"
                         },
                         "data": {
-                            "id": 15396670573,
+                            "id": 9100002,
                             "sub_account_sn": null,
                             "sub_account_type": null,
                             "client_order_id": null,
@@ -1849,10 +1849,10 @@
                 "parsedResponses": [
                     [
                         {
-                            "id": "15396670573",
+                            "id": "9100002",
                             "clientOrderId": null,
                             "info": {
-                                "id": 15396670573,
+                                "id": 9100002,
                                 "sub_account_sn": null,
                                 "sub_account_type": null,
                                 "client_order_id": null,
@@ -1901,10 +1901,10 @@
                     ],
                     [
                         {
-                            "id": "15396670573",
+                            "id": "9100002",
                             "clientOrderId": null,
                             "info": {
-                                "id": 15396670573,
+                                "id": 9100002,
                                 "sub_account_sn": null,
                                 "sub_account_type": null,
                                 "client_order_id": null,
@@ -2644,7 +2644,7 @@
                 ]
             },
             {
-                "description": "an order event without created_at falls back to updated_at, so since does not filter it out (live capture)",
+                "description": "an order event without created_at falls back to updated_at, so since does not filter it out (shape of a live capture)",
                 "input": [
                     "BTC/BRL",
                     1796052481000
@@ -2681,7 +2681,7 @@
                             "type": "ORDER"
                         },
                         "data": {
-                            "id": 15396668315,
+                            "id": 9100001,
                             "sub_account_sn": null,
                             "sub_account_type": null,
                             "client_order_id": null,
@@ -2731,10 +2731,10 @@
                 "parsedResponses": [
                     [
                         {
-                            "id": "15396668315",
+                            "id": "9100001",
                             "clientOrderId": null,
                             "info": {
-                                "id": 15396668315,
+                                "id": 9100001,
                                 "sub_account_sn": null,
                                 "sub_account_type": null,
                                 "client_order_id": null,
@@ -2785,7 +2785,7 @@
         ],
         "watchMyTrades": [
             {
-                "description": "taker buy with the fee in the base currency and taker sell with the fee in the quote currency (live capture)",
+                "description": "taker buy with the fee in the base currency and taker sell with the fee in the quote currency (shape of a live capture)",
                 "input": [
                     "BTC/BRL"
                 ],
@@ -2821,11 +2821,11 @@
                             "type": "TRADE"
                         },
                         "data": {
-                            "id": 48902898,
+                            "id": 7200001,
                             "sub_account_sn": null,
                             "sub_account_type": null,
                             "order": {
-                                "id": 15396670573,
+                                "id": 9100002,
                                 "client_order_id": null,
                                 "market_symbol": "btcbrl",
                                 "side": "BUY"
@@ -2846,11 +2846,11 @@
                             "type": "TRADE"
                         },
                         "data": {
-                            "id": 48902902,
+                            "id": 7200002,
                             "sub_account_sn": null,
                             "sub_account_type": null,
                             "order": {
-                                "id": 15396671664,
+                                "id": 9100003,
                                 "client_order_id": null,
                                 "market_symbol": "btcbrl",
                                 "side": "SELL"
@@ -2892,13 +2892,13 @@
                 "parsedResponses": [
                     [
                         {
-                            "id": "48902898",
+                            "id": "7200001",
                             "info": {
-                                "id": 48902898,
+                                "id": 7200001,
                                 "sub_account_sn": null,
                                 "sub_account_type": null,
                                 "order": {
-                                    "id": 15396670573,
+                                    "id": 9100002,
                                     "client_order_id": null,
                                     "market_symbol": "btcbrl",
                                     "side": "BUY"
@@ -2913,7 +2913,7 @@
                             "timestamp": 1796052490986,
                             "datetime": "2026-11-30T15:28:10.986Z",
                             "symbol": "BTC/BRL",
-                            "order": "15396670573",
+                            "order": "9100002",
                             "type": null,
                             "side": "buy",
                             "takerOrMaker": "taker",
@@ -2934,13 +2934,13 @@
                     ],
                     [
                         {
-                            "id": "48902902",
+                            "id": "7200002",
                             "info": {
-                                "id": 48902902,
+                                "id": 7200002,
                                 "sub_account_sn": null,
                                 "sub_account_type": null,
                                 "order": {
-                                    "id": 15396671664,
+                                    "id": 9100003,
                                     "client_order_id": null,
                                     "market_symbol": "btcbrl",
                                     "side": "SELL"
@@ -2955,7 +2955,7 @@
                             "timestamp": 1796052496611,
                             "datetime": "2026-11-30T15:28:16.611Z",
                             "symbol": "BTC/BRL",
-                            "order": "15396671664",
+                            "order": "9100003",
                             "type": null,
                             "side": "sell",
                             "takerOrMaker": "taker",
@@ -3011,11 +3011,11 @@
                             "type": "TRADE"
                         },
                         "data": {
-                            "id": 48902898,
+                            "id": 7200001,
                             "sub_account_sn": null,
                             "sub_account_type": null,
                             "order": {
-                                "id": 15396670573,
+                                "id": 9100002,
                                 "client_order_id": null,
                                 "market_symbol": "btcbrl",
                                 "side": "BUY"
@@ -3058,13 +3058,13 @@
                 "parsedResponses": [
                     [
                         {
-                            "id": "48902898",
+                            "id": "7200001",
                             "info": {
-                                "id": 48902898,
+                                "id": 7200001,
                                 "sub_account_sn": null,
                                 "sub_account_type": null,
                                 "order": {
-                                    "id": 15396670573,
+                                    "id": 9100002,
                                     "client_order_id": null,
                                     "market_symbol": "btcbrl",
                                     "side": "BUY"
@@ -3080,7 +3080,7 @@
                             "timestamp": 1796052490827,
                             "datetime": "2026-11-30T15:28:10.827Z",
                             "symbol": "BTC/BRL",
-                            "order": "15396670573",
+                            "order": "9100002",
                             "type": null,
                             "side": "buy",
                             "takerOrMaker": "maker",
